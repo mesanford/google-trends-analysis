@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Trends Analysis</title>
+    <meta name="description" content="Analyze and visualize Google Trends data for up to 100 keywords with beautiful, interactive charts">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="gradient-text">Google Trends</span> Analysis
+                </h1>
+                <p class="subtitle">Track search interest for up to 100 keywords across the United States</p>
+            </div>
+            <div class="last-update" id="lastUpdate">
+                <span class="update-label">Last updated:</span>
+                <span class="update-time">Never</span>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="panel-section">
+                <h2 class="section-title">Keywords</h2>
+                <p class="section-description">Add up to 100 keywords to analyze</p>
+                
+                <div class="keyword-input-group">
+                    <input 
+                        type="text" 
+                        id="keywordInput" 
+                        class="keyword-input" 
+                        placeholder="Enter a keyword (e.g., 'artificial intelligence')"
+                        maxlength="100"
+                    >
+                    <button id="addKeywordBtn" class="btn btn-primary">
+                        <span class="btn-icon">+</span>
+                        Add Keyword
+                    </button>
+                </div>
+
+                <div id="keywordTags" class="keyword-tags"></div>
+                <div class="keyword-count">
+                    <span id="keywordCount">0</span> / 100 keywords
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2 class="section-title">Time Range</h2>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="timeframe" value="30" checked>
+                        <span class="radio-custom"></span>
+                        <span class="radio-text">Last 30 days</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="timeframe" value="90">
+                        <span class="radio-custom"></span>
+                        <span class="radio-text">Last 90 days</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <button id="fetchDataBtn" class="btn btn-large btn-gradient" disabled>
+                    <span class="btn-text">Fetch Trends Data</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-section" id="chartSection" style="display: none;">
+            <div class="chart-header">
+                <h2 class="section-title">Search Interest Over Time</h2>
+                <p class="chart-description">Relative search interest (0-100 scale)</p>
+            </div>
+            <div class="chart-container">
+                <canvas id="trendsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p class="loading-text">Fetching trends data...</p>
+                <p class="loading-subtext">This may take a moment for large keyword sets</p>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <div class="error-content">
+                <span class="error-icon">⚠️</span>
+                <span class="error-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
